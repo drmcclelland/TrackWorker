@@ -1,0 +1,18 @@
+﻿[
+   {
+      "SchemaName": "dbo",
+      "Tables": [
+         {
+            "Columns": [ ],
+            "Name": "Athletes",
+            "NewName": "Athlete"
+         },
+         {
+            "Columns": [ ],
+            "Name": "Sports",
+            "NewName": "Sport"
+         }
+      ],
+      "UseSchemaName": false
+   }
+]

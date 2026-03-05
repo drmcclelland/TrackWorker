@@ -1,0 +1,12 @@
+# Caleb
+@athlete = 23562642
+# Stephen
+@athlete = 21116691
+
+@sport = tf
+@sport = xc
+
+
+### Get Athlete Bio Data
+GET https://www.athletic.net/api/v1/AthleteBio/GetAthleteBioData?athleteId={{athlete}}&sport={{sport}}&level=0
+Accept: application/json
