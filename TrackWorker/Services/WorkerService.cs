@@ -57,9 +57,9 @@ public class WorkerService : BackgroundService
 
                         await _trackDbService.SaveDataAsync(data, athlete.Id, sport.Id, stoppingToken);
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
-                        _logger.LogError(ex, "Error fetching update for {Athlete} in {Sport}", athlete.Name, sport.Name);
+                        _logger.LogError("Error fetching update for {Athlete} in {Sport}", athlete.Name, sport.Name);
 
                         throw;
                     }
