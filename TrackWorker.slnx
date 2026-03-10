@@ -2,5 +2,10 @@
   <Folder Name="/Solution Items/">
     <File Path="Athletic.NET.http" />
   </Folder>
+  <Project Path="TrackWorker.SQL/TrackWorker.SQL.sqlproj" Id="9d186c9b-d7fc-487d-ab1a-f6662f95b860">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="TrackWorker.Tests/TrackWorker.Tests.csproj" />
   <Project Path="TrackWorker/TrackWorker.csproj" />
 </Solution>

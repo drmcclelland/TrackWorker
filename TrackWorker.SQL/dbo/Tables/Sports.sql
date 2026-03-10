@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Sports] (
+    [Id]   BIGINT        IDENTITY (1, 1) NOT NULL,
+    [Name] NVARCHAR (50) NOT NULL,
+    [Code] NVARCHAR (50) NOT NULL,
+    CONSTRAINT [PK_Sports] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+

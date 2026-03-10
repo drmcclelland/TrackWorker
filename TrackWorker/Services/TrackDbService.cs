@@ -1,8 +1,11 @@
-using Dapper;
-using Microsoft.Data.SqlClient;
-using TrackWorker.Models;
-
 namespace TrackWorker.Services;
+
+public interface ITrackDbService
+{
+    Task<IReadOnlyList<Athlete>> GetAthletesAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<Sport>> GetSportsAsync(CancellationToken cancellationToken);
+    Task SaveDataAsync(long athleteId, long sportId, string rawData, CancellationToken cancellationToken);
+}
 
 public class TrackDbService : ITrackDbService
 {
@@ -34,12 +37,15 @@ public class TrackDbService : ITrackDbService
         return sports.ToList();
     }
 
-    public async Task SaveDataAsync(string rawData, long athleteId, long sportId, CancellationToken cancellationToken)
+    public async Task SaveDataAsync(long athleteId, long sportId, string rawData, CancellationToken cancellationToken)
     {
         await using var connection = new SqlConnection(_connectionString);
+
+        var parameters = new { AthleteId = athleteId, SportId = sportId, RawData = rawData };
+
         var command = new CommandDefinition(
-            "INSERT INTO Data (RawData, AthleteId, SportId) VALUES (@RawData, @AthleteId, @SportId)",
-            new { RawData = rawData, AthleteId = athleteId, SportId = sportId },
+            "INSERT INTO Data (AthleteId, SportId, RawData) VALUES (@AthleteId, @SportId, @RawData)",
+            parameters,
             cancellationToken: cancellationToken);
 
         await connection.ExecuteAsync(command);
